@@ -1,10 +1,7 @@
 import { defineConfig, UserManifest } from 'wxt'
-import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  modules: ['@wxt-dev/module-react'],
   vite: () => ({
-    plugins: [tailwindcss()] as any,
     resolve: {
       alias: {
         '@': __dirname,
@@ -14,11 +11,8 @@ export default defineConfig({
   manifestVersion: 3,
   manifest: (env) => {
     const manifest: UserManifest = {
-      name: 'Browser Extension Template',
-      description:
-        'A template for WXT, a WebExtension framework based on Vite and React',
-      permissions: ['storage'],
-      host_permissions: ['<all_urls>'],
+      name: 'YouTube Music Background Play',
+      description: 'Keep YouTube Music playing in background',
       author: {
         email: 'rxliuli@gmail.com',
       },
@@ -31,12 +25,14 @@ export default defineConfig({
           '128': 'icon/128.png',
         },
       },
-      homepage_url: 'https://rxliuli.com/projects/browser-extension-template',
+      homepage_url:
+        'https://rxliuli.com/projects/youtube-music-background-play',
     }
     if (env.browser === 'firefox') {
       manifest.browser_specific_settings = {
         gecko: {
-          id: manifest.name!.toLowerCase().replaceAll(' ', '-') + '@rxliuli.com',
+          id:
+            manifest.name!.toLowerCase().replaceAll(' ', '-') + '@rxliuli.com',
         },
       }
       // https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/author

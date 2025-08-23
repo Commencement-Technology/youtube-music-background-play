@@ -1,6 +1,6 @@
 env:
   DIRECTORY: .output
-  PROJECT_NAME: browser-extension-template
+  PROJECT_NAME: youtube-music-background-play
 
 name: Release
 
@@ -59,6 +59,7 @@ jobs:
         run: |
           pnpm run zip
           pnpm run zip:firefox
+          pnpm run zip:userscript
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
@@ -71,3 +72,4 @@ jobs:
             ${{ env.DIRECTORY }}/${{env.PROJECT_NAME}}-${{ needs.Version.outputs.version }}-chrome.zip
             ${{ env.DIRECTORY }}/${{env.PROJECT_NAME}}-${{ needs.Version.outputs.version }}-firefox.zip
             ${{ env.DIRECTORY }}/${{env.PROJECT_NAME}}-${{ needs.Version.outputs.version }}-sources.zip
+            ${{ env.DIRECTORY }}/${{env.PROJECT_NAME}}-${{ needs.Version.outputs.version }}-userscript.zip
