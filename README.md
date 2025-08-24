@@ -1,43 +1,34 @@
-# Browser Extension Template
+# YouTube Music Background Play
 
-这是一个浏览器扩展开发模版，使用 React/Shadcn/WXT，支持构建 Chrome/Edge/Firefox/Safari（需要 Mac 环境）兼容的浏览器扩展。
+A browser extension that prevents YouTube Music from pausing playback when running in background tabs.
 
-## Init
+## What it does
 
-```sh
-git clone https://github.com/<your-github-username>/<your-project-name>.git
-cd <your-project-name>
-pnpm i
-pnpm init-project
-```
+This extension intercepts browser APIs that YouTube uses to detect if you're actively watching, allowing music to continue playing when you switch to other tabs.
 
-然后根据提示输入项目名称，即可完成项目初始化。
+## Installation
 
-## Dev
+1. Download or clone this repository
+2. Open your browser's extension management page
+3. Enable "Developer mode"
+4. Click "Load unpacked" and select the extension folder
 
-将 Chrome 作为基准版本，Edge/Firefox/Safari 仅在需要发布时构建和测试，以及调试一些它们的**专属**问题。
+## Limitations
 
-```sh
-pnpm dev
-```
+- **Unstable**: YouTube may update their detection methods at any time, causing this extension to stop working
+- **Computer sleep**: Playback will still pause when your computer goes to sleep or hibernates
+- **iOS Safari**: This extension does not work on iOS Safari due to platform-specific restrictions
+- **Updates**: May break when YouTube updates their site
 
-然后在 _.output/chrome-mv3-dev_ 找到扩展编译后的文件，在 chrome://extensions 页面将这个目录拖拽进去，即可加载 Debug 扩展。
+## How it works
 
-## Build
+The extension overrides the following browser APIs:
 
-### Build Chrome/Edge/Firefox
+- `document.hidden` - always returns `false`
+- `document.visibilityState` - always returns `'visible'`
+- `document.hasFocus()` - always returns `true`
+- Blocks visibility change and focus events
 
-捆绑 Chrome/Edge/Firefox 版本，生成 zip 文件。
+## Disclaimer
 
-```sh
-pnpm zip && pnpm zip:firefox
-```
-
-## Safari
-
-Safari 需要 Mac 环境，使用 XCode 构建和发布。使用以下步骤构建 Safari 版本
-
-1. 创建 .env.local 文件，添加 DEVELOPMENT_TEAM
-2. 运行 `pnpm build:safari` 会自动构建并打开 XCode
-3. 在 XCode 中 Build 并在 Safari 中测试
-4. 在 XCode 中选择 Product -> Archive 发布到 App Store
+This extension is for personal use. Use at your own risk.

@@ -3,6 +3,7 @@ import { BlobWriter, TextReader, ZipWriter } from '@zip.js/zip.js'
 import { findUp } from 'find-up'
 import { readFile, writeFile, open } from 'node:fs/promises'
 import { Writable } from 'node:stream'
+import { $ } from 'zx'
 
 const rootPath = path.dirname((await findUp('package.json'))!)
 const json = await import(path.resolve(rootPath, 'package.json'))
@@ -13,6 +14,7 @@ const outFile = path.resolve(
 const filehandle = await open(outFile, 'w')
 const writeStream = filehandle.createWriteStream()
 const zipWriter = new ZipWriter(Writable.toWeb(writeStream))
+await $`pnpm vite build`
 const userscriptContent = await readFile(
   path.resolve(
     rootPath,

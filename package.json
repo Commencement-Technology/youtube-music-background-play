@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.15.30",
+    "@types/tampermonkey": "^5.0.4",
     "@vitest/browser": "^3.2.2",
     "@zip.js/zip.js": "^2.7.72",
     "dotenv": "^17.2.1",

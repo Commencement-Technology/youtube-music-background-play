@@ -11,6 +11,9 @@ importers:
       '@types/node':
         specifier: ^22.15.30
         version: 22.15.30
+      '@types/tampermonkey':
+        specifier: ^5.0.4
+        version: 5.0.4
       '@vitest/browser':
         specifier: ^3.2.2
         version: 3.2.2(playwright@1.52.0)(vite@6.3.5(@types/node@22.15.30)(jiti@2.4.2)(lightningcss@1.30.1))(vitest@3.2.2)
@@ -23,9 +26,6 @@ importers:
       find-up:
         specifier: ^7.0.0
         version: 7.0.0
-      fs-extra:
-        specifier: ^11.3.1
-        version: 11.3.1
       playwright:
         specifier: ^1.52.0
         version: 1.52.0
@@ -438,6 +438,9 @@ packages:
 
   '@types/react@19.1.6':
     resolution: {integrity: sha512-JeG0rEWak0N6Itr6QUx+X60uQmN+5t3j9r/OVDtWzFXKaj6kD1BwJzOksD0FF6iWxZlbE1kB0q9vtnU2ekqa1Q==}
+
+  '@types/tampermonkey@5.0.4':
+    resolution: {integrity: sha512-HEJ0O5CkDZSwIgd9Zip4xM8o7gZC8zBmJuH1YEXNINIC+aCWEXD10pnpo3NQG5IWHx+Xr4fMSGq1jqeKXH2lpA==}
 
   '@types/yauzl@2.10.3':
     resolution: {integrity: sha512-oJoftv0LSuaDZE3Le4DbKX+KS9G36NzOeSap90UIK0yMA/NhKJhqlSGtNDORNRaIbQfzjXDrQa0ytJ6mNRGz/Q==}
@@ -2604,6 +2607,8 @@ snapshots:
     dependencies:
       csstype: 3.1.3
     optional: true
+
+  '@types/tampermonkey@5.0.4': {}
 
   '@types/yauzl@2.10.3':
     dependencies:

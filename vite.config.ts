@@ -11,6 +11,7 @@ export default defineConfig({
         description: 'Keep YouTube Music playing in background',
         match: ['https://music.youtube.com/*'],
         'run-at': 'document-start',
+        sandbox: 'DOM',
         grant: 'none',
       },
     }),
