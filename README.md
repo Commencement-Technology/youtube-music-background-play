@@ -8,7 +8,7 @@ This extension intercepts browser APIs that YouTube uses to detect if you're act
 
 ## Installation
 
-1. Download or clone this repository
+1. Download extension from https://github.com/rxliuli/youtube-music-background-play/releases
 2. Open your browser's extension management page
 3. Enable "Developer mode"
 4. Click "Load unpacked" and select the extension folder
