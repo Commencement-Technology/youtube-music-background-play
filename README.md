@@ -1,3 +1,6 @@
+> Please use the UserScript version.
+> https://github.com/rxliuli/userscripts/blob/master/packages/youtube-music-background-play/README.md
+
 # YouTube Music Background Play
 
 A browser extension that prevents YouTube Music from pausing playback when running in background tabs.
